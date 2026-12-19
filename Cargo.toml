@@ -1,7 +1,13 @@
 [package]
-name = "Synthi"
-version = "0.1.0"
+name = "synthi"
+version = "0.1.0-alpha.1"
 edition = "2024"
 
 [dependencies]
 iced = "0.14.0"
+
+[package.metadata.packager]
+product-name = "Synthi"
+identifier = "app.synthi"
+out-dir = "./dist"
+before-packaging-command = "cargo build --release"
