@@ -3,10 +3,12 @@ use std::path::PathBuf;
 use directories::ProjectDirs;
 use serde::{Serialize, Deserialize};
 
-#[derive(Serialize, Deserialize, Default, Debug)]
+#[derive(Serialize, Deserialize, Default, Debug, Clone)]
 pub struct Cue {
     pub(crate) name: String,
-    pub(crate) id: usize
+    pub(crate) id: usize,
+    #[serde(default)]
+    pub(crate) audio: Option<PathBuf>,
 }
 
 fn data_path(filename: &str) -> io::Result<PathBuf> {
@@ -47,5 +49,5 @@ pub fn clear_cues() {
 }
 pub fn add_cue(cues: &mut Vec<Cue>, name: &str) {
     let id = cues.iter().map(|c| c.id + 1).max().unwrap_or(0);
-    cues.push(Cue { name: name.to_string(), id })
+    cues.push(Cue { name: name.to_string(), id, audio: None });
 }
