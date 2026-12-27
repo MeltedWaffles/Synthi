@@ -3,7 +3,7 @@ use std::path::PathBuf;
 use directories::ProjectDirs;
 use serde::{Serialize, Deserialize};
 
-#[derive(Serialize, Deserialize, Default, Debug, Clone)]
+#[derive(Serialize, Deserialize, Default, Debug, Clone, PartialEq)]
 pub struct Cue {
     pub(crate) name: String,
     pub(crate) id: usize,
@@ -44,8 +44,9 @@ pub fn load_cues() -> Vec<Cue> {
     serde_json::from_str(text.as_str()).unwrap()
 }
 
-pub fn clear_cues() {
-    save_cues(&Vec::new());
+pub fn clear_cues(cues: &mut Vec<Cue>) {
+    cues.clear()
+
 }
 pub fn add_cue(cues: &mut Vec<Cue>, name: &str) {
     let id = cues.iter().map(|c| c.id + 1).max().unwrap_or(0);
